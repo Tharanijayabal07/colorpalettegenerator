@@ -1,277 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Color Palette Generator</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Palette Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <!-- Login page -->
-  <div id="loginPage" class="login-page hidden">
-    <div class="login-card">
-      <h1>PaletteNest</h1>
-      <p class="login-sub" id="loginTitle">Welcome back, designer!</p>
-      <label for="loginUser">Username</label>
-      <input type="text" id="loginUser" placeholder="Enter username">
-      <label for="loginPass">Password</label>
-      <input type="password" id="loginPass" placeholder="Enter password">
-      <button type="button" id="loginBtn">Login</button>
-      <button type="button" id="demoLoginBtn">Use Demo Login</button>
-      <p id="loginMessage"></p>
-      <p class="hint">Demo: username <b>tharani</b>, password <b>palette123</b></p>
-      <button type="button" id="switchAuthBtn">New user? Create Account</button>
-      <button type="button" id="closeLoginBtn">Close</button>
-    </div>
-  </div>
-
-  <div id="appPage">
-
-  <!-- Project header -->
-  <header>
-    <div class="top-bar">
-      <div class="brand">
-        <h1>PaletteNest</h1>
-        <nav class="top-nav">
-          <a href="#generatorSection">Generate</a>
-          <a href="#trendingArea">Explore</a>
-          <a href="#savedArea">Saved</a>
-        </nav>
-      </div>
-      <div class="header-right">
-        <label for="paletteType">Palette Type</label>
-      <select id="paletteType">
-        <option value="Random">Random</option>
-        <option value="Pastel">Pastel</option>
-        <option value="Dark">Dark</option>
-        <option value="Warm">Warm</option>
-        <option value="Cool">Cool</option>
-      </select>
-        <button type="button" id="openLoginBtn">Sign in</button>
-        <button type="button" id="openRegisterBtn">Sign up</button>
-        <button type="button" id="accountBtn" class="hidden">👤 Account</button>
-        <span id="welcomeText"></span>
-        <button type="button" id="logoutBtn" class="hidden">Logout</button>
-      </div>
-    </div>
-  </header>
-
-  <section class="hero-coolors">
-    <div class="hero-left">
-      <h2 id="heroTitle">The super fast<br><span class="rainbow-word">color palettes</span><br>generator!</h2>
-      <p>Create perfect palettes for your designs or get inspired by beautiful color schemes.</p>
-      <button type="button" id="startGeneratorBtn">Start the Generator</button>
-      <button type="button" id="exploreBtn">Explore Palettes</button>
-    </div>
-    <div class="hero-palettes" id="heroPalettes"></div>
-  </section>
-
-  <section class="tools-section" id="toolsSection">
-    <p class="tools-kicker">OUR TOOLS, LOVED BY MILLIONS</p>
-    <div class="tools-grid">
-      <article class="tool-card teal" data-open="generator"><h3>Palette<br>Generator</h3><p>Create beautiful color schemes in seconds with the worldwide loved palette tool. Just hit the spacebar!</p><span>START THE GENERATOR <b>→</b></span></article>
-      <article class="tool-card blue" data-open="explore"><h3>Explore<br>Palettes</h3><p>Get inspired by thousands of beautiful color schemes. Search by colors, styles, topics or hex values.</p><span>EXPLORE PALETTES <b>→</b></span></article>
-      <article class="tool-card purple" data-open="image"><h3>Image Picker</h3><p>Extract beautiful colors from your photos and turn them into palettes for your projects.</p><span>LAUNCH THE IMAGE PICKER <b>→</b></span></article>
-      <article class="tool-card pink" data-open="contrast"><h3>Contrast<br>Checker</h3><p>Calculate the contrast ratio of text and background colors to make your content more accessible.</p><span>TRY THE CONTRAST CHECKER <b>→</b></span></article>
-      <article class="tool-card red" data-open="visualizer"><h3>Palette<br>Visualizer</h3><p>Preview your colors on real designs to see how they look in context before using them in your projects.</p><span>OPEN THE VISUALIZER <b>→</b></span></article>
-      <article class="tool-card orange" data-open="picker"><h3>Color Picker</h3><p>Get useful color information like meaning, usage, variations, accessibility and conversion.</p><span>LAUNCH THE COLOR PICKER <b>→</b></span></article>
-      <article class="tool-card yellow" data-open="tailwind"><h3>Tailwind<br>Colors</h3><p>Preview Tailwind CSS colors on real designs to see how they look in context before using them in your projects.</p><span>GET YOUR TAILWIND COLORS <b>→</b></span></article>
-      <article class="tool-card green" data-open="bot"><h3>Color Bot</h3><p>Chat with our AI-powered Color Bot, ask questions and get color suggestions for your projects.</p><span>CHAT WITH COLOR BOT <b>→</b></span></article>
-    </div>
-  </section>
-
-  <section class="tools-section" id="resourcesSection">
-    <p class="tools-kicker">MORE USEFUL RESOURCES</p>
-    <div class="resources-grid">
-      <article class="resource-card" data-open="names"><h3>Color Names</h3><p>Browse and search through a comprehensive list of color names to find the perfect shade for your project.</p></article>
-      <article class="resource-card" data-open="fonts"><h3>Free Fonts</h3><p>Discover and collect beautiful free fonts for your designs from our curated list of typography resources.</p></article>
-      <article class="resource-card" data-open="collage"><h3>Collage Maker</h3><p>Create stylish collages by combining your photos and palettes in seconds.</p></article>
-      <article class="resource-card" data-open="photo"><h3>Photo Editor</h3><p>Make quick adjustments to your photos, apply beautiful filters and funny effects.</p></article>
-      <article class="resource-card" data-open="gradients"><h3>Browse Gradients</h3><p>Explore beautiful gradients for your projects or create your own gradient with the Gradient Maker.</p></article>
-      <article class="resource-card" data-open="gradientPalette"><h3>Gradient Palette</h3><p>Create a gradient palette between two colors and export it in various formats.</p></article>
-    </div>
-  </section>
-
-  <section class="tool-panel card hidden" id="namesPanel"><h2>Color Names</h2><input type="text" id="colorNameSearch" placeholder="Search colour name..."><div id="colorNamesArea"></div><button type="button" class="backToolsBtn">← Back</button></section>
-  <section class="tool-panel card hidden" id="fontsPanel"><h2>Free Fonts</h2><div id="fontsArea"></div><button type="button" class="backToolsBtn">← Back</button></section>
-  <section class="tool-panel card hidden" id="collagePanel"><h2>Collage Maker</h2><input type="file" id="collageUpload" accept="image/*" multiple><div id="collageArea"></div><button type="button" class="backToolsBtn">← Back</button></section>
-  <section class="tool-panel card hidden" id="photoPanel"><h2>Photo Editor</h2><input type="file" id="photoUpload" accept="image/*"><div><button type="button" data-filter="none">Normal</button><button type="button" data-filter="grayscale(1)">Black & White</button><button type="button" data-filter="sepia(1)">Sepia</button><button type="button" data-filter="saturate(2)">Colourful</button><button type="button" data-filter="blur(2px)">Blur</button></div><img id="photoPreview" style="width:100%;border-radius:16px;margin-top:16px"><button type="button" class="backToolsBtn">← Back</button></section>
-  <section class="tool-panel card hidden" id="gradientsPanel"><h2>Browse Gradients</h2><div id="gradientsArea"></div><button type="button" class="backToolsBtn">← Back</button></section>
-  <section class="tool-panel card hidden" id="gradientPalettePanel"><h2>Gradient Palette</h2><label>Start Colour <input type="color" id="gradStart" value="#2563eb"></label><label>End Colour <input type="color" id="gradEnd" value="#ec4899"></label><div id="gradientPaletteArea"></div><p id="gradientCss"></p><button type="button" class="backToolsBtn">← Back</button></section>
-
-  <section class="tool-panel card hidden" id="explorePanel">
-    <h2>Explore Palettes</h2>
-    <div id="exploreArea"></div>
-    <button type="button" class="backToolsBtn">← Back to Tools</button>
-  </section>
-
-  <section class="tool-panel card hidden" id="imagePanel">
-    <h2>Image Picker</h2>
-    <p>Photo upload pannunga, andha photo-la irundhu colours edukalam.</p>
-    <input type="file" id="imagePanelUpload" accept="image/*">
-    <div id="imagePanelResult"></div>
-    <button type="button" class="backToolsBtn">← Back to Tools</button>
-  </section>
-
-  <section class="tool-panel card hidden" id="contrastPanel">
-    <h2>Contrast Checker</h2>
-    <label>Text Colour <input type="color" id="contrastText" value="#111111"></label>
-    <label>Background Colour <input type="color" id="contrastBg" value="#ffffff"></label>
-    <div id="contrastPreview">Sample Text - PaletteNest</div>
-    <p id="contrastResult"></p>
-    <button type="button" class="backToolsBtn">← Back to Tools</button>
-  </section>
-
-  <section class="tool-panel card hidden" id="visualizerPanel">
-    <h2>Palette Visualizer</h2>
-    <div id="visualizerPreview"></div>
-    <button type="button" id="visualizerRefreshBtn">Use Current Palette</button>
-    <button type="button" class="backToolsBtn">← Back to Tools</button>
-  </section>
-
-  <section class="tool-panel card hidden" id="tailwindPanel">
-    <h2>Tailwind Colors</h2>
-    <div id="tailwindArea" class="tailwind-area"></div>
-    <button type="button" class="backToolsBtn">← Back to Tools</button>
-  </section>
-
-  <section class="tool-panel card hidden" id="botPanel">
-    <h2>Color Bot 🤖</h2>
-    <p>Ask like: wedding, website, logo, pastel, dark</p>
-    <input type="text" id="botInput" placeholder="Type your need...">
-    <button type="button" id="botBtn">Ask Color Bot</button>
-    <div id="botResult"></div>
-    <button type="button" class="backToolsBtn">← Back to Tools</button>
-  </section>
-
+<div id="loginPage" class="login-page hidden">
+<div class="login-card">
+<h1>PaletteNest 🎨</h1>
+<p class="login-sub" id="loginTitle">Welcome back, designer!</p>
+<label for="loginUser">Username</label>
+<input type="text" id="loginUser" placeholder="Enter username">
+<label for="loginPass">Password</label>
+<input type="password" id="loginPass" placeholder="Enter password">
+<button type="button" id="loginBtn">Login</button>
+<button type="button" id="demoLoginBtn">Use Demo Login</button>
+<p id="loginMessage"></p>
+<p class="hint">Demo: username <b>tharani</b>, password <b>palette123</b></p>
+<button type="button" id="switchAuthBtn">New user? Create Account</button>
+<button type="button" id="closeLoginBtn">Close</button>
+</div>
+</div>
+<div id="appPage">
+<header><div class="top-bar">
+<div class="brand"><h1>PaletteNest 🎨</h1>
+<nav class="top-nav"><a href="#generatorSection">Generate</a><a href="#trendingArea">Explore</a><a href="#savedArea">Saved</a></nav></div>
+<div class="header-right">
+<label for="paletteType">Palette Type</label>
+<select id="paletteType"><option>Random</option><option>Pastel</option><option>Dark</option><option>Warm</option><option>Cool</option></select>
+<button type="button" id="openSignInBtn">Sign in</button>
+<button type="button" id="accountBtn" class="hidden">👤 Account</button>
+<span id="welcomeText"></span>
+<button type="button" id="logoutBtn" class="hidden">Logout</button>
+</div></div></header>
+<section class="hero-coolors">
+<div class="hero-left">
+<h2 id="heroTitle">The super fast<br><span class="rainbow-word">color palettes</span><br>generator!</h2>
+<p>Create perfect palettes for your designs or get inspired by beautiful color schemes.</p>
+<button type="button" id="startGeneratorBtn">Start the Generator</button>
+<button type="button" id="exploreBtn">Explore Palettes</button>
+</div><div class="hero-palettes" id="heroPalettes"></div>
+</section>
+<section class="tools-section" id="toolsSection">
+<p class="tools-kicker">OUR TOOLS, LOVED BY MILLIONS</p>
+<div class="tools-grid">
+<article class="tool-card teal" data-open="generator"><h3>Palette<br>Generator</h3><p>Create beautiful color schemes in seconds. Just hit the spacebar!</p><span>START THE GENERATOR <b>→</b></span></article>
+<article class="tool-card blue" data-open="explore"><h3>Explore<br>Palettes</h3><p>Get inspired by thousands of beautiful color schemes.</p><span>EXPLORE PALETTES <b>→</b></span></article>
+<article class="tool-card purple" data-open="image"><h3>Image Picker</h3><p>Extract beautiful colors from your photos.</p><span>LAUNCH THE IMAGE PICKER <b>→</b></span></article>
+<article class="tool-card pink" data-open="contrast"><h3>Contrast<br>Checker</h3><p>Calculate contrast ratio of text and background colors.</p><span>TRY THE CONTRAST CHECKER <b>→</b></span></article>
+<article class="tool-card red" data-open="visualizer"><h3>Palette<br>Visualizer</h3><p>Preview your colors on real designs.</p><span>OPEN THE VISUALIZER <b>→</b></span></article>
+<article class="tool-card orange" data-open="picker"><h3>Color Picker</h3><p>Get useful color information.</p><span>LAUNCH THE COLOR PICKER <b>→</b></span></article>
+<article class="tool-card yellow" data-open="tailwind"><h3>Tailwind<br>Colors</h3><p>Preview Tailwind CSS colors on real designs.</p><span>GET YOUR TAILWIND COLORS <b>→</b></span></article>
+<article class="tool-card green" data-open="bot"><h3>Color Bot</h3><p>Chat with Color Bot and get color suggestions.</p><span>CHAT WITH COLOR BOT <b>→</b></span></article>
+</div></section>
+<section class="tools-section" id="resourcesSection">
+<p class="tools-kicker">MORE USEFUL RESOURCES</p>
+<div class="resources-grid">
+<article class="resource-card" data-open="names"><h3>Color Names</h3><p>Browse color names.</p></article>
+<article class="resource-card" data-open="fonts"><h3>Free Fonts</h3><p>Discover beautiful free fonts.</p></article>
+<article class="resource-card" data-open="collage"><h3>Collage Maker</h3><p>Create stylish collages.</p></article>
+<article class="resource-card" data-open="photo"><h3>Photo Editor</h3><p>Apply beautiful filters.</p></article>
+<article class="resource-card" data-open="gradients"><h3>Browse Gradients</h3><p>Explore beautiful gradients.</p></article>
+<article class="resource-card" data-open="gradientPalette"><h3>Gradient Palette</h3><p>Create a gradient palette between two colors.</p></article>
+</div></section>
+<section class="tool-panel card hidden" id="namesPanel"><h2>Color Names</h2><input type="text" id="colorNameSearch" placeholder="Search colour name..."><div id="colorNamesArea"></div><button type="button" class="backToolsBtn">← Back</button></section>
+<section class="tool-panel card hidden" id="fontsPanel"><h2>Free Fonts</h2><div id="fontsArea"></div><button type="button" class="backToolsBtn">← Back</button></section>
+<section class="tool-panel card hidden" id="collagePanel"><h2>Collage Maker</h2><input type="file" id="collageUpload" accept="image/*" multiple><div id="collageArea"></div><button type="button" class="backToolsBtn">← Back</button></section>
+<section class="tool-panel card hidden" id="photoPanel"><h2>Photo Editor</h2><input type="file" id="photoUpload" accept="image/*"><div><button type="button" data-filter="none">Normal</button><button type="button" data-filter="grayscale(1)">Black & White</button><button type="button" data-filter="sepia(1)">Sepia</button><button type="button" data-filter="saturate(2)">Colourful</button><button type="button" data-filter="blur(2px)">Blur</button></div><img id="photoPreview" style="width:100%;border-radius:16px;margin-top:16px"><button type="button" class="backToolsBtn">← Back</button></section>
+<section class="tool-panel card hidden" id="gradientsPanel"><h2>Browse Gradients</h2><div id="gradientsArea"></div><button type="button" class="backToolsBtn">← Back</button></section>
+<section class="tool-panel card hidden" id="gradientPalettePanel"><h2>Gradient Palette</h2><label>Start Colour <input type="color" id="gradStart" value="#2563eb"></label><label>End Colour <input type="color" id="gradEnd" value="#ec4899"></label><div id="gradientPaletteArea"></div><p id="gradientCss"></p><button type="button" class="backToolsBtn">← Back</button></section>
+<section class="tool-panel card hidden" id="explorePanel"><h2>Explore Palettes</h2><div id="exploreArea"></div><button type="button" class="backToolsBtn">← Back to Tools</button></section>
+<section class="tool-panel card hidden" id="imagePanel"><h2>Image Picker</h2><input type="file" id="imagePanelUpload" accept="image/*"><div id="imagePanelResult"></div><button type="button" class="backToolsBtn">← Back to Tools</button></section>
+<section class="tool-panel card hidden" id="contrastPanel"><h2>Contrast Checker</h2><label>Text Colour <input type="color" id="contrastText" value="#111111"></label><label>Background Colour <input type="color" id="contrastBg" value="#ffffff"></label><div id="contrastPreview">Sample Text - PaletteNest</div><p id="contrastResult"></p><button type="button" class="backToolsBtn">← Back to Tools</button></section>
+<section class="tool-panel card hidden" id="visualizerPanel"><h2>Palette Visualizer</h2><div id="visualizerPreview"></div><button type="button" id="visualizerRefreshBtn">Use Current Palette</button><button type="button" class="backToolsBtn">← Back to Tools</button></section>
+<section class="tool-panel card hidden" id="tailwindPanel"><h2>Tailwind Colors</h2><div id="tailwindArea" class="tailwind-area"></div><button type="button" class="backToolsBtn">← Back to Tools</button></section>
+<section class="tool-panel card hidden" id="botPanel"><h2>Color Bot 🤖</h2><input type="text" id="botInput" placeholder="Type your need..."><button type="button" id="botBtn">Ask Color Bot</button><div id="botResult"></div><button type="button" class="backToolsBtn">← Back to Tools</button></section>
 <main class="container hidden" id="generatorSection">
-
-    <!-- Palette generator -->
-    <section class="card">
-      
-      <!-- Colour boxes will come here -->
-      <div id="paletteArea" class="palette-area">
-        <p>Click Generate Palette to see colours.</p>
-      </div>
-
-      <div id="gradientBar" class="gradient-bar"></div>
-      <p class="hint">Tip: Press Spacebar to generate. Click a colour to copy its hex code.</p>
-
-      <button type="button" id="generateBtn">🎲 Generate Palette</button>
-      <button type="button" id="copyCssBtn">Copy CSS</button>
-      <button type="button" id="downloadBtn">⬇️ Download PNG</button>
-      <button type="button" id="undoBtn">↩️ Undo</button>
-      <button type="button" id="nameBtn">✨ Suggest Name</button>
-
-      <label for="harmonyMode">Colour Harmony</label>
-      <select id="harmonyMode">
-        <option value="None">None (Normal)</option>
-        <option value="Complementary">Complementary</option>
-        <option value="Analogous">Analogous</option>
-        <option value="Triadic">Triadic</option>
-        <option value="Monochromatic">Monochromatic</option>
-      </select>
-
-      <div id="shadesArea"></div>
-
-      <div class="extra-tools">
-        <label for="customColor">🎨 Pick Your Colour</label>
-        <input type="color" id="customColor" value="#7b3fa0">
-        <button type="button" id="applyColorBtn">Add to Palette</button>
-      </div>
-
-      <div class="extra-tools">
-        <label for="imageUpload">🖼️ Palette from Photo</label>
-        <input type="file" id="imageUpload" accept="image/*">
-      </div>
-
-      <h3>🔥 Trending Palettes</h3>
-      <div id="trendingArea" class="trending-area"></div>
-
-      <label for="paletteName">Palette Name</label>
-      <input type="text" id="paletteName" placeholder="Example: Sunset Theme">
-
-      <button type="button" id="saveBtn">Save Palette</button>
-      <button type="button" id="demoBtn">Demo Data</button>
-      <button type="button" id="resetBtn">Reset Data</button>
-
-      <p id="message"></p>
-    </section>
-
-        <button type="button" id="generatorBackBtn" class="back-tools-top">← Back to Tools</button>
-    <!-- Summary -->
-    <section class="card">
-      <h2>Summary</h2>
-      <div class="summary-grid">
-        <div class="summary-card">
-          <h3 id="totalPalettes">0</h3>
-          <p>Total Palettes</p>
-        </div>
-        <div class="summary-card">
-          <h3 id="totalColors">0</h3>
-          <p>Total Colours Saved</p>
-        </div>
-        <div class="summary-card">
-          <h3 id="topType">-</h3>
-          <p>Most Used Type</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Saved palettes -->
-    <section class="card">
-      <h2>Saved Palettes</h2>
-
-      <input type="text" id="searchInput" placeholder="Search palette name">
-      <select id="filterType">
-        <option value="All">All Types</option>
-        <option value="Random">Random</option>
-        <option value="Pastel">Pastel</option>
-        <option value="Dark">Dark</option>
-        <option value="Warm">Warm</option>
-        <option value="Cool">Cool</option>
-      </select>
-
-      <div id="savedArea">
-        <p>No palettes saved yet. Generate a palette and click Save Palette.</p>
-      </div>
-    </section>
-
-    <!-- About colours -->
-    <section class="card">
-      <h2>About Hex Colours</h2>
-      <p>A hex colour code starts with # and has 6 characters. Example: #FF5733.</p>
-      <p>Designers use colour palettes for websites, posters, apps, and presentations.</p>
-    </section>
-
-  </main>
-
-  <!-- Project footer -->
-  <section class="tools-section" id="pluginsSection">
-    <h2 id="colorfulTitle">Make something<br>colorful!</h2>
-  </section>
-
-  <footer>
-    <p>Color Palette Generator | Create beautiful colours, anywhere</p>
-  </footer>
-
-  </div>
-
-  <div id="accountPanel" class="login-page hidden">
-    <div class="login-card">
-      <h1>👤 My Account</h1>
-      <p class="login-sub" id="accountName"></p>
-      <p><b>Saved Palettes:</b> <span id="accountSavedCount">0</span></p>
-      <p><b>My Project:</b> Color Palette Generator 🎨</p>
-      <button type="button" id="viewSavedBtn">View My Saved Palettes</button>
-      <button type="button" id="accountLogoutBtn">Logout</button>
-      <button type="button" id="closeAccountBtn">Close</button>
-    </div>
-  </div>
-
-  <div id="toast" class="toast hidden"></div>
-  <script src="script.js"></script>
+<section class="card">
+<div id="paletteArea" class="palette-area"><p>Click Generate Palette to see colours.</p></div>
+<div id="gradientBar" class="gradient-bar"></div>
+<p class="hint">Tip: Press Spacebar to generate. Click a colour to copy its hex code.</p>
+<button type="button" id="generateBtn">🎲 Generate Palette</button>
+<button type="button" id="copyCssBtn">Copy CSS</button>
+<button type="button" id="downloadBtn">⬇️ Download PNG</button>
+<button type="button" id="undoBtn">↩️ Undo</button>
+<button type="button" id="nameBtn">✨ Suggest Name</button>
+<label for="harmonyMode">Colour Harmony</label>
+<select id="harmonyMode"><option>None</option><option>Complementary</option><option>Analogous</option><option>Triadic</option><option>Monochromatic</option></select>
+<div id="shadesArea"></div>
+<div class="extra-tools"><label for="customColor">🎨 Pick Your Colour</label><input type="color" id="customColor" value="#7b3fa0"><button type="button" id="applyColorBtn">Add to Palette</button></div>
+<div class="extra-tools"><label for="imageUpload">🖼️ Palette from Photo</label><input type="file" id="imageUpload" accept="image/*"></div>
+<h3>🔥 Trending Palettes</h3><div id="trendingArea" class="trending-area"></div>
+<label for="paletteName">Palette Name</label>
+<input type="text" id="paletteName" placeholder="Example: Sunset Theme">
+<button type="button" id="saveBtn">Save Palette</button>
+<button type="button" id="demoBtn">Demo Data</button>
+<button type="button" id="resetBtn">Reset Data</button>
+<p id="message"></p>
+</section>
+<button type="button" id="generatorBackBtn" class="back-tools-top">← Back to Tools</button>
+<section class="card"><h2>Summary</h2><div class="summary-grid">
+<div class="summary-card"><h3 id="totalPalettes">0</h3><p>Total Palettes</p></div>
+<div class="summary-card"><h3 id="totalColors">0</h3><p>Total Colours Saved</p></div>
+<div class="summary-card"><h3 id="topType">-</h3><p>Most Used Type</p></div>
+</div></section>
+<section class="card"><h2>Saved Palettes</h2>
+<input type="text" id="searchInput" placeholder="Search palette name">
+<select id="filterType"><option>All</option><option>Random</option><option>Pastel</option><option>Dark</option><option>Warm</option><option>Cool</option></select>
+<div id="savedArea"><p>No palettes saved yet.</p></div></section>
+<section class="card"><h2>About Hex Colours</h2><p>A hex colour code starts with # and has 6 characters. Example: #FF5733.</p></section>
+</main>
+<section class="tools-section" id="pluginsSection"><h2 id="colorfulTitle">Make something<br>colorful!</h2></section>
+<footer><p>Color Palette Generator | Create beautiful colours, anywhere</p></footer>
+</div>
+<div id="accountPanel" class="login-page hidden"><div class="login-card">
+<h1>👤 My Account</h1><p class="login-sub" id="accountName"></p>
+<p><b>Saved Palettes:</b> <span id="accountSavedCount">0</span></p>
+<p><b>My Project:</b> Color Palette Generator 🎨</p>
+<button type="button" id="viewSavedBtn">View My Saved Palettes</button>
+<button type="button" id="accountLogoutBtn">Logout</button>
+<button type="button" id="closeAccountBtn">Close</button>
+</div></div>
+<div id="toast" class="toast hidden"></div>
+<script src="script.js"></script>
 </body>
 </html>

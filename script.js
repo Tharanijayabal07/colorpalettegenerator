@@ -529,14 +529,13 @@ showTrending();
 function showApp(username) {
   document.getElementById("loginPage").classList.add("hidden");
   document.getElementById("welcomeText").textContent = "Hi, " + username + " 👋";
-  document.getElementById("openLoginBtn").classList.add("hidden");
-  document.getElementById("openRegisterBtn").classList.add("hidden");
+  document.getElementById("openSignInBtn").classList.add("hidden"); document.getElementById("openSignInBtn").classList.add("hidden");
   document.getElementById("accountBtn").classList.remove("hidden");
   document.getElementById("logoutBtn").classList.remove("hidden");
 }
 
-document.getElementById("openLoginBtn").addEventListener("click", function () {
-  document.getElementById("loginPage").classList.remove("hidden");
+document.getElementById("openSignInBtn").addEventListener("click", function () {
+  let lp=document.getElementById("loginPage"); lp.classList.remove("hidden"); lp.classList.toggle("mode-signup", mode!=="signin"); lp.classList.toggle("mode-signin", mode==="signin");
 });
 
 document.getElementById("closeLoginBtn").addEventListener("click", function () {
@@ -564,8 +563,7 @@ document.getElementById("demoLoginBtn").addEventListener("click", function () {
 document.getElementById("logoutBtn").addEventListener("click", function () {
   localStorage.removeItem("paletteLoginUser");
   document.getElementById("welcomeText").textContent = "";
-  document.getElementById("openLoginBtn").classList.remove("hidden");
-  document.getElementById("openRegisterBtn").classList.remove("hidden");
+  document.getElementById("openSignInBtn").classList.remove("hidden"); document.getElementById("openSignInBtn").classList.remove("hidden");
   document.getElementById("accountBtn").classList.add("hidden");
   document.getElementById("logoutBtn").classList.add("hidden");
 });
@@ -581,15 +579,15 @@ let authMode = "signin";
 
 function openAuth(mode) {
   authMode = mode;
-  document.getElementById("loginPage").classList.remove("hidden");
+  let lp=document.getElementById("loginPage"); lp.classList.remove("hidden"); lp.classList.toggle("mode-signup", mode!=="signin"); lp.classList.toggle("mode-signin", mode==="signin");
   document.getElementById("loginTitle").textContent = mode === "signin" ? "Welcome back, designer!" : "Create your account";
   document.getElementById("loginBtn").textContent = mode === "signin" ? "Sign In" : "Create Account";
   document.getElementById("switchAuthBtn").textContent = mode === "signin" ? "New user? Create Account" : "Already have account? Sign In";
   document.getElementById("loginMessage").textContent = "";
 }
 
-document.getElementById("openLoginBtn").addEventListener("click", function () { openAuth("signin"); });
-document.getElementById("openRegisterBtn").addEventListener("click", function () { openAuth("register"); });
+document.getElementById("openSignInBtn").addEventListener("click", function () { openAuth("signin"); });
+
 document.getElementById("switchAuthBtn").addEventListener("click", function () {
   openAuth(authMode === "signin" ? "register" : "signin");
 });

@@ -1596,3 +1596,45 @@ body { padding-top: 60px; }
   margin-left: auto;
   margin-right: auto;
 }
+
+/* Login fix */
+.login-card { width: min(760px, 92vw); }
+.login-card label, .login-card input, .login-card button, .login-card p { width: 100%; max-width: 300px; }
+.login-card input { display:block; padding:12px; box-sizing:border-box; }
+.login-card button { display:block; white-space:normal; }
+@media (max-width:700px){ .login-card label,.login-card input,.login-card button,.login-card p{max-width:100%;} }
+
+/* Sign in vs Sign up different */
+#openLoginBtn { background:#fff !important; color:#111 !important; border:2px solid #111 !important; }
+#openRegisterBtn { background:#0066ff !important; color:#fff !important; border:2px solid #0066ff !important; }
+
+/* Sign in page vs Sign up page different design */
+#loginPage.mode-signin .login-card::after { right:0; left:auto; background:linear-gradient(160deg,#00e5ff,#7c4dff,#ff4081,#ffd740); }
+#loginPage.mode-signup .login-card { padding-left:54%; padding-right:40px; }
+#loginPage.mode-signup .login-card::after { left:0; right:auto; background:linear-gradient(160deg,#00c853,#00b0ff,#651fff); }
+#loginPage.mode-signup .login-card h1 { color:#0066ff; }
+@media (max-width:700px){ #loginPage.mode-signup .login-card{padding-left:24px;} }
+
+/* New Sign in design */
+#loginPage.mode-signin .login-card { background:#111; color:#fff; border-radius:28px; }
+#loginPage.mode-signin .login-card h1, #loginPage.mode-signin .login-card label, #loginPage.mode-signin .login-card p { color:#fff; }
+#loginPage.mode-signin .login-card input { background:#222; color:#fff; border:2px solid #444; border-radius:14px; }
+#loginPage.mode-signin #loginBtn { background:linear-gradient(90deg,#ff4081,#7c4dff,#00e5ff); color:#fff; border:none; border-radius:999px; }
+
+/* Sign in page correct fix */
+.login-page { position:fixed; inset:0; z-index:999; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; padding:20px; margin:0; min-height:0; }
+.login-page.hidden { display:none !important; }
+.login-card { width:min(820px,94vw); max-width:820px; min-height:480px; padding:40px 52% 40px 40px; box-sizing:border-box; }
+.login-card label,.login-card input,.login-card button,.login-card p { width:100%; max-width:320px; }
+@media (max-width:700px){ .login-card{padding:28px 22px 180px; min-height:0;} .login-card label,.login-card input,.login-card button,.login-card p{max-width:100%;} }
+
+/* Remove colour panel in sign in */
+.login-card::after { display:none !important; }
+.login-card { padding:40px; width:min(460px,94vw); }
+.login-card label,.login-card input,.login-card button,.login-card p { max-width:100%; }
+
+/* Laptop correct view */
+@media (min-width:1024px){
+ .container,.hero-coolors,.tools-section{max-width:1200px;margin-left:auto;margin-right:auto;}
+ .login-card{width:460px;}
+}
